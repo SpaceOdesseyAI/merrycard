@@ -25,7 +25,7 @@ app/          uni-app 工程（HBuilderX 导入 app/ 文件夹）
   common/     config / templates(24套) / greetings(120条) / render(canvas导出)
               ai(本地兜底+接口占位) / store(免费计数) / iap(fail-closed)
   pages/      home / templates / editor / paywall / settings
-docs/         PRD、测试用例、立项包、模板计划、代办清单、Stitch brief
+docs/         PRD、测试用例、AI 提示词包、立项包、模板计划、代办清单、Stitch brief
 store/        App Store 元数据包、给 ASO/猫哥的转发文本、祝福语 JSON
 web-pages/    Terms / Privacy / Support（待部署 ykp.yuchetech.com/merrycard/）
 prototype/    Stitch 原型 6 屏 HTML，打开 index.html 预览
