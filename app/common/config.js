@@ -1,6 +1,7 @@
-// MerryCard config. Product IDs / Bundle ID are provisional until the user
-// confirms them and the App Store Connect record + IAPs are created
-// (2026-12-17 decision pending). Keep in sync with ASC once created.
+// MerryCard config. Bundle ID com.yuchetech.merrycard and product IDs below
+// were confirmed by the user and created in App Store Connect on 2026-12-17:
+// App Apple ID 6848577748, both IAPs Ready to Submit (Family Sharing off,
+// no trial). Keep in sync with ASC.
 export const BUNDLE_ID = 'com.yuchetech.merrycard'
 export const PRODUCT_IDS = {
   weekly: 'merrycard.pro.weekly', // auto-renewable subscription, $9.99/week, NO trial
