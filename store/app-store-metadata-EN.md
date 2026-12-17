@@ -1,6 +1,6 @@
 # MerryCard — App Store Metadata (EN, US) v1.0
 
-Status: draft prepared 2026-12-17 for 2026-12-20 submission. Name reservation in App Store Connect is still the final check. Diandian （点点数据） heat for christmas card maker / christmas photo editor and related terms is **unverified** — nothing in this pack claims search traffic; ASO to confirm heat before any keyword spend.
+Status: prepared 2026-12-17, compressed schedule: package 2026-12-18, submit 2026-12-19 morning. Name/Bundle/IAPs created in App Store Connect 2026-12-17 (App Apple ID 6848577748). Icon finalised 2026-12-17 (Santa hat + holly photo card). Diandian （点点数据） heat for christmas card maker / christmas photo editor and related terms is **unverified** — nothing in this pack claims search traffic; ASO to confirm heat before any keyword spend.
 
 ## 1. Core fields (character counts verified)
 
@@ -104,8 +104,8 @@ Brand display names only — IAP display names do not participate in search inde
 
 | Product | Type | Price (US) | Trial | Display Name | Description |
 |---|---|---|---|---|---|
-| Weekly | Auto-renewable subscription | $9.99 / week | None | `MerryCard Pro Weekly` | `Unlock all 24 templates, no watermark.` |
-| Lifetime | Non-consumable | $19.99 one-time | — | `MerryCard Pro Lifetime` | `Unlock all 24 templates, no watermark.` |
+| Weekly | Auto-renewable subscription | $9.99 / week | None | `MerryCard Pro Weekly` | `Unlock all 24 templates, no watermark, HD export.` |
+| Lifetime | Non-consumable | $19.99 one-time | — | `MerryCard Pro Lifetime` | `All 24 templates forever, no watermark, HD.` |
 
 - Product IDs `merrycard.pro.weekly` / `merrycard.pro.lifetime`, Family Sharing off — confirmed and created in App Store Connect 2026-12-17 (App Apple ID 6848577748, both IAPs Ready to Submit).
 - Subscription group: one group containing the weekly plan (lifetime stays outside the group).
