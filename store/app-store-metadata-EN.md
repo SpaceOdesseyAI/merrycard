@@ -107,7 +107,7 @@ Brand display names only — IAP display names do not participate in search inde
 | Weekly | Auto-renewable subscription | $9.99 / week | None | `MerryCard Pro Weekly` | `Unlock all 24 templates, no watermark.` |
 | Lifetime | Non-consumable | $19.99 one-time | — | `MerryCard Pro Lifetime` | `Unlock all 24 templates, no watermark.` |
 
-- Product IDs and Family Sharing are **pending final user confirmation** (see forward-texts.md) — do not create until confirmed.
+- Product IDs `merrycard.pro.weekly` / `merrycard.pro.lifetime`, Family Sharing off — confirmed and created in App Store Connect 2026-12-17 (App Apple ID 6848577748, both IAPs Ready to Submit).
 - Subscription group: one group containing the weekly plan (lifetime stays outside the group).
 - Review screenshot per IAP: paywall showing that plan's price and terms.
 
