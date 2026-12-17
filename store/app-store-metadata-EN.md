@@ -141,8 +141,8 @@ Before submitting, confirm against the actual build: free-template names, paywal
 
 ## 9. Remaining confirmations before filling ASC
 
-- [ ] Name reservation succeeds for `MerryCard: Christmas Cards`
-- [ ] Bundle ID / IAP product IDs / Family Sharing — final user confirmation (irreversible)
+- [x] Name reserved in App Store Connect 2026-12-17 (App Apple ID 6848577748)
+- [x] Bundle ID com.yuchetech.merrycard + IAPs merrycard.pro.weekly/lifetime created 2026-12-17, Family Sharing off, Ready to Submit
 - [ ] Category pair (Photo & Video + Entertainment suggested)
 - [ ] Diandian heat check by ASO (christmas card maker, christmas photo editor, santa, holiday greeting, new year wishes, xmas) — adjust keyword field only on verified data
 - [ ] Terms/Privacy/Support pages deployed at ykp.yuchetech.com/merrycard/ and URLs open correctly
