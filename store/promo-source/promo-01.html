@@ -1,0 +1,242 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App Store Promo 01 — MerryCard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#C59B43',
+        'on-accent': '#261900',
+        'accent-container': '#FFEFD6',
+        'on-accent-container': '#5D4200',
+        'cranberry': '#9E1B32',
+        'evergreen': '#1B4332',
+        'light-primary': '#012D1D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B4332',
+        'light-on-primary-container': '#C1ECD4',
+        'light-secondary': '#B02A3E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDADA',
+        'light-on-secondary-container': '#680019',
+        'light-tertiary': '#5D4200',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEFD6',
+        'light-on-tertiary-container': '#402D00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF9F3',
+        'light-on-background': '#1C1C18',
+        'light-surface': '#FDF9F3',
+        'light-surface-dim': '#DDDAD4',
+        'light-surface-bright': '#FDF9F3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3ED',
+        'light-surface-container': '#F1EDE7',
+        'light-surface-container-high': '#EBE8E2',
+        'light-surface-container-highest': '#E6E2DC',
+        'light-on-surface': '#1C1C18',
+        'light-surface-variant': '#DDE4DE',
+        'light-on-surface-variant': '#414844',
+        'light-outline': '#717973',
+        'light-outline-variant': '#C1C8C2',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F4F0EA',
+        'light-inverse-primary': '#A5D0B9',
+        'dark-primary': '#A5D0B9',
+        'dark-on-primary': '#0E3727',
+        'dark-primary-container': '#1B4332',
+        'dark-on-primary-container': '#C1ECD4',
+        'dark-secondary': '#FFB3B5',
+        'dark-on-secondary': '#680019',
+        'dark-secondary-container': '#8F0C28',
+        'dark-on-secondary-container': '#FFDADA',
+        'dark-tertiary': '#EEC064',
+        'dark-on-tertiary': '#402D00',
+        'dark-tertiary-container': '#4F3800',
+        'dark-on-tertiary-container': '#FFEFD6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141310',
+        'dark-on-background': '#E6E2DC',
+        'dark-surface': '#141310',
+        'dark-surface-dim': '#141310',
+        'dark-surface-bright': '#3A3935',
+        'dark-surface-container-lowest': '#0F0E0B',
+        'dark-surface-container-low': '#1C1C18',
+        'dark-surface-container': '#20201C',
+        'dark-surface-container-high': '#2B2A26',
+        'dark-surface-container-highest': '#363531',
+        'dark-on-surface': '#E6E2DC',
+        'dark-surface-variant': '#414844',
+        'dark-on-surface-variant': '#C1C8C2',
+        'dark-outline': '#8B938D',
+        'dark-outline-variant': '#414844',
+        'dark-inverse-surface': '#E6E2DC',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#3F6653',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-primary text-light-on-primary font-body antialiased">
+  <div class="relative min-h-[884px] h-[884px] overflow-hidden bg-light-primary flex flex-col items-center justify-between pt-8 px-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Richly Decorated Christmas Backdrop (edges, corners & sides) -->
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCuFP57u21kuOstIG1AO3ClhGHgNlaZPkZ2-wrS_20Egp3hEr7qmV71Wl1SDlJe70uRK8sdMtGjlngnWX1dDvwT8SVwts68UEpXUqlNXUNXv4VLu74VZKr1N2OdRfPaEMD4BUoiWvPQOQIhCG4JXXbmF76LHaaSD4MgwdYuraOLxV-KkYcEUofpl37sO4hAxZJIlggJTE47KLxeCt4Sy4B9hSzYDksOTDfAWV_9gqZenTotMFBcow" alt aria-hidden="true" class="absolute inset-0 w-full h-full object-cover pointer-events-none">
+    <!-- Clean Dark Scrim behind Headline Block -->
+    <div class="absolute inset-x-0 top-0 h-56 bg-gradient-to-b from-light-primary via-light-primary/90 to-transparent pointer-events-none"></div>
+
+    <!-- Bold App Store Headline -->
+    <header class="relative z-10 text-center w-full pt-gutter-xs pb-gutter-md">
+      <h1 data-design-text-token="display-lg" class="font-display text-display-lg font-bold leading-none text-light-on-primary text-balance drop-shadow-lg">
+        AI Christmas Cards in Seconds
+      </h1>
+    </header>
+
+    <!-- Slim Premium Phone Frame with Gold-Foil Trim & Santa Hat Accent -->
+    <div class="relative z-10 w-[290px] flex-1 bg-light-surface rounded-t-xl border-[6px] border-b-0 border-light-inverse-surface ring-2 ring-accent/80 shadow-2xl flex flex-col">
+      <!-- Plush Santa Hat Accent perched on top-right corner -->
+      <svg aria-hidden="true" viewBox="0 0 64 56" class="absolute -top-7 -right-5 w-16 h-14 z-20 pointer-events-none drop-shadow-md">
+        <path d="M12 36 C16 14, 40 6, 54 22 C58 26, 56 34, 52 36 Z" fill="#9E1B32"></path>
+        <path d="M52 24 C56 30, 56 38, 52 44" stroke="#9E1B32" stroke-width="6" stroke-linecap="round" fill="none"></path>
+        <circle cx="52" cy="46" r="6" fill="#FDF9F3"></circle>
+        <rect x="8" y="32" width="44" height="11" rx="5.5" fill="#FDF9F3"></rect>
+      </svg>
+      <div class="flex-1 overflow-hidden rounded-t-lg flex flex-col">
+      <!-- Dynamic Island -->
+      <div class="pt-2.5 pb-1.5 flex justify-center bg-light-surface">
+        <span class="w-20 h-4 rounded-full bg-light-inverse-surface"></span>
+      </div>
+
+      <!-- Home Screen Content -->
+      <div class="flex-1 flex flex-col justify-between bg-light-surface px-gutter-lg pt-gutter-sm">
+        <!-- App Bar -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">park</span>
+            </span>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-primary">MerryCard</span>
+          </div>
+          <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-accent-container text-on-accent-container border border-accent/40">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">card_giftcard</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">3 Free Cards</span>
+          </span>
+        </div>
+
+        <!-- Hero Card -->
+        <div class="flex flex-col items-center text-center gap-gutter-md py-gutter-sm">
+          <div class="w-52 bg-light-surface-container-lowest rounded-xl p-gutter-sm shadow-lg border border-accent/40 flex flex-col gap-gutter-xs">
+            <div class="rounded-lg overflow-hidden bg-light-primary-container p-1 border border-accent/40">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBGdGBFmOzXhW2fxSpm1pMnDyltyB6AOl5yDiNfNUOmcRW8mblXZOiiA-TVOcvFOF7jCAaIh2AFDbk05cKgJH6PK0nGotW2XsCfFuGntvfLABF3OYAgHCyKxKrfIyC2-Q_GGStDSYQCgO3GVINPC1U2FgyaaXPu1Mz5QsGxVkD5jJ5byCJjGExIGLBvFeVt21CV0OYHsMZjRBQzH1VbNwK9gxTXAGyfl577ha2trwlIgrC72t9RVX3tUyC_TU0X" alt="Family Christmas card preview" class="w-full h-44 object-cover rounded-sm">
+            </div>
+            <p data-design-text-token="title-lg" class="font-display italic text-title-lg text-light-secondary">Merry Christmas!</p>
+          </div>
+
+          <p data-design-text-token="headline-md" class="font-display text-headline-md text-light-on-surface text-balance">
+            Create your Christmas card
+          </p>
+
+          <div class="w-full inline-flex items-center justify-center gap-gutter-xs bg-light-secondary text-light-on-secondary px-gutter-lg py-gutter-md rounded-full shadow-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_photo_alternate</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Create Card</span>
+          </div>
+        </div>
+
+        <!-- Template Highlights Strip -->
+        <div class="flex flex-col gap-gutter-xs pb-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Festive Highlights</span>
+          <div class="grid grid-cols-3 gap-gutter-xs">
+            <div class="bg-light-surface-container-lowest rounded-md p-1 border border-light-outline-variant/50">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDMongqcH09dmrsvwzV3c2-Kte2wosXxIVBlIoLp4DAHygOeP_qI6LzNKndPcXl2rcHqfKGqP0j70QLfv0Ghz3OVc7-0EFOQVnak_orUfRG4Kn1IBIXWOS6jZJ-2NCoPSesKormnrVcMaanErrbQLZK8G08kIax7z3gOgl30E_6kx6103tFBClcycFVkaKW8cfYD52bbfe4aJGNzEKrhXrMaPGc5Zbbro5xiYKJ0blOzjDSq61itxcC" alt="Classic Red" class="w-full h-20 object-cover rounded-sm">
+            </div>
+            <div class="bg-light-surface-container-lowest rounded-md p-1 border border-light-outline-variant/50">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCh-x3GaTgQ4QqmE-OXF1CBw2B2rPHghGtYmNrZECTt14BlYQF8H_nI2VmXtZXIw7aXNqNmsScCDJGNKLEyiL3Bw9_A29AriYdBRCtSfEc_09Tpu48Xotf4IZZEMxqlcBS3mcIGmJiIL0k8RO5iUDOR8P-mNiZP_Bt7PGV5rw6wVvW1QQofXSwY1w7VfSLYDDRqUijgL6A0k1EPfv-RLOQn7v3sz9TW8r9UurtlcFrz9jmeuivs" alt="Evergreen" class="w-full h-20 object-cover rounded-sm">
+            </div>
+            <div class="bg-light-surface-container-lowest rounded-md p-1 border border-light-outline-variant/50">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDrYbhxzf6moLwcbaVTGyqfZMDv06u2OpmHID7Mq-OZMFpIS7EaWYqVg1JbsTHNhR_iH1NzblJhzrRfTu6Jw4R98sd_gPRPHAWucOMQxOkuLQ58ZYSQ9UG8i0G2UakV-s1JChy9J1v9fmkbUfFqeq2LtNTwzLzHbGzpPrlRqUKLEeMtEu8al8mXdrvutSNRNdXjqN1VQ2bZ2ZpQVxNBfXNhF6H5ha2jyIsq3E3_WUddKuD3gJG5_w6C" alt="Snow Night" class="w-full h-20 object-cover rounded-sm">
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+
+  </div>
+
+
+</body></html>

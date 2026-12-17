@@ -1,0 +1,244 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App Store Promo 06 — MerryCard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#C59B43',
+        'on-accent': '#261900',
+        'accent-container': '#FFEFD6',
+        'on-accent-container': '#5D4200',
+        'cranberry': '#9E1B32',
+        'evergreen': '#1B4332',
+        'light-primary': '#012D1D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B4332',
+        'light-on-primary-container': '#C1ECD4',
+        'light-secondary': '#B02A3E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDADA',
+        'light-on-secondary-container': '#680019',
+        'light-tertiary': '#5D4200',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEFD6',
+        'light-on-tertiary-container': '#402D00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF9F3',
+        'light-on-background': '#1C1C18',
+        'light-surface': '#FDF9F3',
+        'light-surface-dim': '#DDDAD4',
+        'light-surface-bright': '#FDF9F3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3ED',
+        'light-surface-container': '#F1EDE7',
+        'light-surface-container-high': '#EBE8E2',
+        'light-surface-container-highest': '#E6E2DC',
+        'light-on-surface': '#1C1C18',
+        'light-surface-variant': '#DDE4DE',
+        'light-on-surface-variant': '#414844',
+        'light-outline': '#717973',
+        'light-outline-variant': '#C1C8C2',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F4F0EA',
+        'light-inverse-primary': '#A5D0B9',
+        'dark-primary': '#A5D0B9',
+        'dark-on-primary': '#0E3727',
+        'dark-primary-container': '#1B4332',
+        'dark-on-primary-container': '#C1ECD4',
+        'dark-secondary': '#FFB3B5',
+        'dark-on-secondary': '#680019',
+        'dark-secondary-container': '#8F0C28',
+        'dark-on-secondary-container': '#FFDADA',
+        'dark-tertiary': '#EEC064',
+        'dark-on-tertiary': '#402D00',
+        'dark-tertiary-container': '#4F3800',
+        'dark-on-tertiary-container': '#FFEFD6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141310',
+        'dark-on-background': '#E6E2DC',
+        'dark-surface': '#141310',
+        'dark-surface-dim': '#141310',
+        'dark-surface-bright': '#3A3935',
+        'dark-surface-container-lowest': '#0F0E0B',
+        'dark-surface-container-low': '#1C1C18',
+        'dark-surface-container': '#20201C',
+        'dark-surface-container-high': '#2B2A26',
+        'dark-surface-container-highest': '#363531',
+        'dark-on-surface': '#E6E2DC',
+        'dark-surface-variant': '#414844',
+        'dark-on-surface-variant': '#C1C8C2',
+        'dark-outline': '#8B938D',
+        'dark-outline-variant': '#414844',
+        'dark-inverse-surface': '#E6E2DC',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#3F6653',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="relative min-h-[884px] h-[884px] overflow-hidden bg-light-surface flex flex-col items-center justify-between pt-10 px-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Richly Decorated Cream + Festive Border Backdrop -->
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAAd9gqfJtA7dvu0WuRhTol-FLJqmVZ1yCdRTGSx-4s86GDgp7Sv_3hBG_SIsxg6yA_GpARnW7hWHDjyOF1w3qmCvSVqLNNcJNeNidWmd98n4uzdSUlc3hvIK64i0N_vs9Ea4m-JMoJHIMN4aYI-BA-gbHKv0EdkgcrSdNcd_eEQXqbs8y1bsE-6itC1OWCthPDSBlOBn61-gfZ6Ro0KM4b2Dqv6rFiM-d6wefXmJ7N31u1NINsWQ" alt aria-hidden="true" class="absolute inset-0 w-full h-full object-cover pointer-events-none">
+    <!-- Clean Cream Scrim behind Headline Block -->
+    <div class="absolute inset-x-0 top-0 h-52 bg-gradient-to-b from-light-surface via-light-surface/95 to-transparent pointer-events-none"></div>
+
+    <!-- Bold App Store Headline -->
+    <header class="relative z-10 text-center w-full max-w-[330px] pt-gutter-xs pb-gutter-md">
+      <h1 data-design-text-token="display-lg" class="font-display text-display-lg font-bold leading-none text-light-primary text-balance">
+        Share with Loved Ones Anywhere
+      </h1>
+    </header>
+
+    <!-- Slim Premium Phone Frame with Gold-Foil Trim -->
+    <div class="relative z-10 w-[290px] flex-1 bg-light-surface rounded-t-xl border-[6px] border-b-0 border-light-inverse-surface ring-2 ring-accent/80 shadow-2xl overflow-hidden flex flex-col">
+      <!-- Dynamic Island -->
+      <div class="pt-2.5 pb-1.5 flex justify-center bg-light-surface">
+        <span class="w-20 h-4 rounded-full bg-light-inverse-surface"></span>
+      </div>
+
+      <!-- Clean Result & Share Screen (No Paywall/PRO upsell, No Watermark) -->
+      <div class="flex-1 flex flex-col justify-between bg-light-surface px-gutter-md pt-gutter-xs">
+        <div class="flex items-center justify-between">
+          <span class="w-8 h-8 rounded-full bg-light-surface-container-lowest border border-light-outline-variant inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-body-lg text-light-on-surface" aria-hidden="true">arrow_back</span>
+          </span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Ready to Share</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Done</span>
+        </div>
+
+        <!-- Finished Card -->
+        <div class="bg-light-surface-container-lowest rounded-xl p-gutter-sm shadow-xl border border-accent/50 flex flex-col gap-gutter-sm">
+          <div class="rounded-lg p-gutter-xs bg-evergreen border-2 border-accent/70">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC099iJ20xWN3J02uoMLOrQhAaPYUubqS84RFxAm9D4G7TMh5PaXHXeqclUUrP7lkDlw-HoTIV_q5aDFKpVVV9wL6lAEolZ9j5YOP9e6_75wxSnkoj83oPFW7Uw7f-RIfAS6e06NYjbsFInHl5OqslWpYxcJ_n7LonI8HwdyNWfl9aFm5l6dpR9cmwTsWdVRu36oipkjYwcJsLtZjj9-mNwqF564IfT3YIBNgJn129sBmWHQl6RqZjfAQ" alt="Finished holiday card ready to share" class="w-full h-48 object-cover rounded-sm">
+          </div>
+          <div class="text-center pb-gutter-xs">
+            <p data-design-text-token="headline-md" class="font-display italic text-headline-md text-light-secondary">Merry Christmas!</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">With love from our family to yours</p>
+          </div>
+        </div>
+
+        <!-- Share Destinations Row + Save HD & Share Buttons -->
+        <div class="flex flex-col gap-gutter-sm pb-gutter-sm">
+          <div class="bg-light-surface-container-lowest rounded-xl p-gutter-sm border border-light-outline-variant/60 flex items-center justify-around">
+            <div class="flex flex-col items-center gap-1">
+              <span class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center shadow-sm">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">sms</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Messages</span>
+            </div>
+            <div class="flex flex-col items-center gap-1">
+              <span class="w-10 h-10 rounded-full bg-light-secondary text-light-on-secondary inline-flex items-center justify-center shadow-sm">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Mail</span>
+            </div>
+            <div class="flex flex-col items-center gap-1">
+              <span class="w-10 h-10 rounded-full bg-evergreen text-light-on-primary inline-flex items-center justify-center shadow-sm">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">WhatsApp</span>
+            </div>
+            <div class="flex flex-col items-center gap-1">
+              <span class="w-10 h-10 rounded-full bg-accent text-on-accent inline-flex items-center justify-center shadow-sm">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">more_horiz</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">More</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <span class="inline-flex items-center justify-center gap-1 bg-light-secondary text-light-on-secondary py-gutter-md rounded-full shadow-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">ios_share</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Share</span>
+            </span>
+            <span class="inline-flex items-center justify-center gap-1 bg-light-primary text-light-on-primary py-gutter-md rounded-full shadow-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Save HD</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+
+</body></html>
