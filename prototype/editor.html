@@ -1,0 +1,268 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editor — MerryCard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#C59B43',
+        'on-accent': '#261900',
+        'accent-container': '#FFEFD6',
+        'on-accent-container': '#5D4200',
+        'cranberry': '#9E1B32',
+        'evergreen': '#1B4332',
+        'light-primary': '#012D1D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B4332',
+        'light-on-primary-container': '#C1ECD4',
+        'light-secondary': '#B02A3E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDADA',
+        'light-on-secondary-container': '#680019',
+        'light-tertiary': '#5D4200',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEFD6',
+        'light-on-tertiary-container': '#402D00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF9F3',
+        'light-on-background': '#1C1C18',
+        'light-surface': '#FDF9F3',
+        'light-surface-dim': '#DDDAD4',
+        'light-surface-bright': '#FDF9F3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3ED',
+        'light-surface-container': '#F1EDE7',
+        'light-surface-container-high': '#EBE8E2',
+        'light-surface-container-highest': '#E6E2DC',
+        'light-on-surface': '#1C1C18',
+        'light-surface-variant': '#DDE4DE',
+        'light-on-surface-variant': '#414844',
+        'light-outline': '#717973',
+        'light-outline-variant': '#C1C8C2',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F4F0EA',
+        'light-inverse-primary': '#A5D0B9',
+        'dark-primary': '#A5D0B9',
+        'dark-on-primary': '#0E3727',
+        'dark-primary-container': '#1B4332',
+        'dark-on-primary-container': '#C1ECD4',
+        'dark-secondary': '#FFB3B5',
+        'dark-on-secondary': '#680019',
+        'dark-secondary-container': '#8F0C28',
+        'dark-on-secondary-container': '#FFDADA',
+        'dark-tertiary': '#EEC064',
+        'dark-on-tertiary': '#402D00',
+        'dark-tertiary-container': '#4F3800',
+        'dark-on-tertiary-container': '#FFEFD6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141310',
+        'dark-on-background': '#E6E2DC',
+        'dark-surface': '#141310',
+        'dark-surface-dim': '#141310',
+        'dark-surface-bright': '#3A3935',
+        'dark-surface-container-lowest': '#0F0E0B',
+        'dark-surface-container-low': '#1C1C18',
+        'dark-surface-container': '#20201C',
+        'dark-surface-container-high': '#2B2A26',
+        'dark-surface-container-highest': '#363531',
+        'dark-on-surface': '#E6E2DC',
+        'dark-surface-variant': '#414844',
+        'dark-on-surface-variant': '#C1C8C2',
+        'dark-outline': '#8B938D',
+        'dark-outline-variant': '#414844',
+        'dark-inverse-surface': '#E6E2DC',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#3F6653',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col justify-between bg-light-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Editor Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-sm flex items-center justify-between gap-gutter-md">
+      <!-- COMPONENT: button-icon -->
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back to templates" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-sm">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </button>
+
+      <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Edit Card</h1>
+
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-xs bg-light-secondary text-light-on-secondary px-gutter-lg py-gutter-sm rounded-full shadow-md">
+        <span data-design-text-token="label-md" class="font-label text-label-md">Export</span>
+      </button>
+    </header>
+
+    <!-- Main Card Canvas -->
+    <main class="flex-1 flex flex-col items-center justify-center px-page-margin py-gutter-sm gap-gutter-lg">
+      <div class="w-full max-w-xs bg-light-surface-container-lowest rounded-xl p-gutter-md shadow-xl border border-accent/30 flex flex-col gap-gutter-md">
+
+        <!-- Festive Framed Photo -->
+        <div class="relative rounded-lg p-gutter-sm bg-cranberry border-2 border-accent/70 shadow-inner">
+          <div class="relative rounded-md overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCxypKFJC1g9RukKK2R3EFo9pwGJCEJNeXp4O8XTSsQwNf1WEkOuAIX2CtCGE_RmtaeIpi54uZ_HNFBqckH3gnufXk5rrio28UJOZrpSczAAaDAAmJG2dfdWfyRikhC64mPROSGmWMhQ02s0wpPTx7fcnbFUEzWggu6t2FUJdZe-JR2valUvgxEw74zKD-pPx-hHwwIMPMeNMBHvHPIh10LlW397eHEtwcQ1woPQaLbXvH5vHffQlrJBt3qghlx" alt="Selected user photo inside Classic Red Christmas frame" class="w-full h-72 object-cover">
+            <button type="button" aria-label="Change photo" class="absolute bottom-2 right-2 inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest/95 text-light-on-surface shadow-md">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">photo_camera</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Replace</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Editable Greeting Text -->
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <div role="textbox" aria-label="Editable card greeting" tabindex="0" class="w-full px-gutter-md py-gutter-sm rounded-md border border-dashed border-accent bg-accent-container/40 flex items-center justify-between gap-gutter-sm cursor-text">
+            <span data-design-text-token="headline-lg-mobile" class="font-display italic text-headline-lg-mobile text-light-secondary mx-auto">Merry Christmas!</span>
+            <span class="material-symbols-outlined text-body-md text-on-accent-container shrink-0" aria-hidden="true">edit</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Tap text to edit greeting</p>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Bottom Editing Dock -->
+    <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant/50 px-page-margin py-gutter-md flex flex-col gap-gutter-md shadow-lg">
+
+      <!-- Sticker / Filter / AI Style Tools Row -->
+      <div class="grid grid-cols-3 gap-gutter-sm">
+        <!-- COMPONENT: chip-with-icon -->
+        <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant/60">
+          <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">mood</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Sticker</span>
+        </button>
+
+        <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant/60">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">tune</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Filter</span>
+        </button>
+
+        <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-accent-container text-on-accent-container border border-accent/60">
+          <span class="material-symbols-outlined text-title-md text-on-accent-container" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">AI Style</span>
+        </button>
+      </div>
+
+      <!-- Template Strip at Bottom -->
+      <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs">
+        <button type="button" class="shrink-0 flex flex-col items-center gap-gutter-xs">
+          <span class="w-14 h-16 rounded-md overflow-hidden border-2 border-light-secondary p-0.5 bg-light-surface-container-lowest">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDqyjg1gFjUdJBjwYVxXhkhdiwqnLXQjHGRoGY2dZhnCEjmrSbiJhkEyLsjk87kSAAz1kHPlFNTe0ym0Mbiq0wPdBUBOSQzO8c9g4JpODzZAUC5zEh0NNTEfSS4Dn5st9VgeTEU3HIMgyyCtCXhs0hJx_gjo77vv52W8Arso4edl9ECxSeQ8KiKFNc2L9iQpHjre3Xv5kSWuHMOZs_x_KTQGc4W9hym9-mQHmr3ktJUMvJlOj5z9eVv" alt="Classic Red" class="w-full h-full object-cover rounded-sm">
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Classic</span>
+        </button>
+
+        <button type="button" class="shrink-0 flex flex-col items-center gap-gutter-xs">
+          <span class="w-14 h-16 rounded-md overflow-hidden border border-light-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAdgs9Vpo1sQQ9WvvNnJxBuFrZ4SFdC2a494Za7ly3qQoWN5JS7ZsgsKMbCs9qreMEHOLOKF9uCrBauQniWRkCWVcXs4wHYbVjLatDK8lqkI9ZnxL-0kipw-7bGcNE_GbssvnzINTcslhtm0A2JyBuCOxvNVvGqG-yrmgTT-DhTyuaOuUo9Jk4FhKXKKYjrYo7yzcxJvVGhQ-qNpxTGl29VlWDZ5jB0nbfHcO5DHMFF8pDXbODC" alt="Evergreen" class="w-full h-full object-cover">
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Evergreen</span>
+        </button>
+
+        <button type="button" class="shrink-0 flex flex-col items-center gap-gutter-xs">
+          <span class="w-14 h-16 rounded-md overflow-hidden border border-light-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBN-8LXQMGg86dqe8tOrDVVZRjXTbpervp2ikvNOZTutaN20OxwmnEmYCzpocr0-e0HcRCQGppHE31dIljDs80IHQuDkX8hK3NwznpRmIFq-Nc6dYeXVlW0Vo9R8TFl_-J7gCwvoXOAQ-ReuccdIRbPZn3IyiAkKgGAZWWudJ7by5zILj4zlmzR0nrOYKddILoigTNeiWt-FdVLnEyrsCCZo6PglwaIMZbKiUyUlbvFCXvJiqu7CqNe" alt="Snow Night" class="w-full h-full object-cover">
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Snow Night</span>
+        </button>
+
+        <button type="button" class="shrink-0 flex flex-col items-center gap-gutter-xs">
+          <span class="w-14 h-16 rounded-md overflow-hidden border border-light-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDP5ADft3uUr5qJY_fJPni6C3l0X69qPFU97vs8hrqEUc2EonRFx8kupa9XvG3ZOod6Yw850PjE_MMZlepZaFfAvRHejZhas9E8G2CmGnVP70eVwMOdPTo6OX-0H4UKt1jJ4EUYVSG3H6HteMc-W0keYKZWq8iWSRcg0Y8QMaxjl5V8a3zVbUnRuhHf8L-8sC656pGYzj0GKgT_B5WxyP_Pzum8x_ZEGpjpFAevxaN8SmO4MGFolg" alt="Santa Fun" class="w-full h-full object-cover">
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Santa Fun</span>
+        </button>
+
+        <button type="button" class="shrink-0 flex flex-col items-center gap-gutter-xs">
+          <span class="w-14 h-16 rounded-md overflow-hidden border border-light-outline-variant relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBBO7EFTIBy4e8JhoSekX4xyTHes0m03QCMXDIOBbgUGqWUq161vkHFXkoR9noOb7k6EU6sNeG77H5hiSLe8BF1npsm5hrdSUvEkBZ7CG-s8WwiEHXHqc8ZSRsuH8-uGr_wKOIF50GuxyBsLykPSSyqdW6z5oHH-Jy4Lqcg5FPDdzjaOuHlxsWcKrQ8hnfRdli9sGYLx59Im5TZ8xsVLfRKStiSTTSZ0NBeQJyHvrk_1-kn4oNvZRWWpn1h" alt="Fireside Glow" class="w-full h-full object-cover">
+            <span class="absolute top-1 right-1 w-4 h-4 rounded-full bg-accent text-on-accent inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">lock</span>
+            </span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Fireside</span>
+        </button>
+      </div>
+
+    </footer>
+
+  </div>
+
+
+</body></html>
