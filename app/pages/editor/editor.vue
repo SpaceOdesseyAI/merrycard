@@ -171,6 +171,10 @@ export default {
       this.redraw()
     },
     async applyAiStyle(style) {
+      if (!isPro()) {
+        uni.navigateTo({ url: '/pages/paywall/paywall?from=ai-style' })
+        return
+      }
       if (!this.photoPath) {
         uni.showToast({ title: 'Add a photo first', icon: 'none' })
         return
