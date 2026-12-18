@@ -1,5 +1,6 @@
 import { AI_STYLE_ENDPOINT, AI_GREETING_ENDPOINT } from './config.js'
 import { randomGreeting } from './greetings.js'
+import { isPro } from './store.js'
 
 // Local photo styles: tint overlays drawn by render.js. Always available,
 // no network, no cost — this is the fallback that keeps the full flow
@@ -30,6 +31,7 @@ export const aiGreetingEnabled = () => !!AI_GREETING_ENDPOINT
 
 export function stylizePhoto(filePath, styleId) {
   return new Promise((resolve, reject) => {
+    if (!isPro()) return reject(new Error('AI styles are a Pro feature.'))
     if (!AI_STYLE_ENDPOINT) return reject(new Error('AI style is not configured.'))
     uni.uploadFile({
       url: AI_STYLE_ENDPOINT,
@@ -57,7 +59,7 @@ export function stylizePhoto(filePath, styleId) {
 // Greeting generation with local-library fallback. Never rejects:
 // worst case the user gets a library greeting.
 export function generateGreeting(tone) {
-  if (!AI_GREETING_ENDPOINT) return Promise.resolve(randomGreeting(tone))
+  if (!AI_GREETING_ENDPOINT || !isPro()) return Promise.resolve(randomGreeting(tone))
   return new Promise((resolve) => {
     uni.request({
       url: AI_GREETING_ENDPOINT,
