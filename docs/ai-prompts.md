@@ -5,7 +5,7 @@
 ## 通用约束（每个风格都拼在提示词前面）
 
 ```text
-Edit this photo into a festive Christmas greeting-card photo. Keep every person's face, identity, age, hairstyle, expression and pose exactly the same as the original photo — do not change, beautify or replace any face. Keep the same number of people and pets. Photorealistic, warm natural lighting, high quality. Do not add any text, words, letters, watermark or logo.
+Edit this photo into a festive Christmas greeting-card photo. Preserve every person's identity exactly: same face, facial features, skin tone, age, hairstyle, expression, glasses and pose as the original — do not change, beautify, slim, age or replace any face, especially children's faces. Keep the same number of people and pets, same body proportions, natural hands with correct fingers. Keep the original composition and framing; do not crop heads or bodies. Photorealistic, warm natural lighting, sharp focus on faces, high quality. Do not add any text, words, letters, numbers, watermark or logo.
 ```
 
 ## 四个风格（style id 与客户端一致）
@@ -33,13 +33,13 @@ Place the people beside a large beautifully decorated Christmas tree with red an
 ## 负面提示词（模型支持 negative prompt 时用）
 
 ```text
-changed face, different person, deformed hands, extra fingers, extra people, blurry, distorted, cartoon, illustration, text, watermark, logo, low quality
+changed face, different person, altered identity, beautified face, changed skin tone, changed age, deformed hands, extra fingers, missing fingers, extra limbs, extra people, missing people, cropped head, blurry, distorted, cartoon, illustration, painting, text, letters, watermark, logo, low quality
 ```
 
 ## 祝福语生成（可选接口 /merrycard/ai-greeting，POST JSON {tone}，返回 {greeting}）
 
 ```text
-Write one short, warm Christmas greeting in English for a greeting card, 8-18 words, tone: {tone}. No hashtags, no emoji, no quotation marks. Output only the greeting sentence.
+Write one short, warm Christmas greeting in English for a greeting card, 8-18 words, tone: {tone}. Make it specific and heartfelt, not generic. No hashtags, no emoji, no quotation marks, no placeholder names. Output only the greeting sentence.
 ```
 客户端已有 120 条本地祝福语库兜底，此接口不接也不影响上线。
 
