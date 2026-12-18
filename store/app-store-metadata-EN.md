@@ -1,6 +1,6 @@
 # MerryCard — App Store Metadata (EN, US) v1.0
 
-Status: prepared 2026-12-17, compressed schedule: package 2026-12-18, submit 2026-12-19 morning. Name/Bundle/IAPs created in App Store Connect 2026-12-17 (App Apple ID 6848577748). Icon finalised 2026-12-17 (Santa hat + holly photo card). Diandian （点点数据） heat for christmas card maker / christmas photo editor and related terms is **unverified** — nothing in this pack claims search traffic; ASO to confirm heat before any keyword spend.
+Status: prepared 2026-12-17, compressed schedule: package, test, backend and submit all within 2026-12-18. Name/Bundle/IAPs created in App Store Connect 2026-12-17 (App Apple ID 6848577748). Icon finalised 2026-12-17 (Santa hat + holly photo card). Diandian （点点数据） heat for christmas card maker / christmas photo editor and related terms is **unverified** — nothing in this pack claims search traffic; ASO to confirm heat before any keyword spend.
 
 ## 1. Core fields (character counts verified)
 
