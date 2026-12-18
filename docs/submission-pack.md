@@ -9,7 +9,7 @@
 | 构建包（TestFlight/正式构建上传 ASC） | 未打包；代码骨架完成，DCloud appid 仍为占位符需换真实 appid | 猫哥 | 12-18 打包+sandbox+真机测试，18 日晚前出包 |
 | 真机截图 1179×2556（6 张，保留状态栏） | 未截；截图文案已备（元数据包 §5） | 猫哥真机截，Muse 核对文案匹配 | 12-18 真机测试时截 |
 | IAP 审核截图（付费墙上下两半含小字，周付/终身各一份） | 未传（两 IAP 均缺） | 猫哥截，填后台时上传 | 12-18 截，12-18 提交前传 |
-| Icon 定稿 | 程序生成占位版在 `app/static/`；Stitch 正式版生成中，待选定后导出 1024 及各尺寸替换 | 用户选，Muse 导出替换 | 12-17 晚选，12-18 打包前定稿 |
+| Icon 定稿 | 已定稿（2026-12-17，圣诞帽+冬青框+家庭照片卡+金星），1024 及各尺寸已替换进 `app/static/` 与 `store/icon-1024.png` | Muse | 已完成 |
 | 类目 | Photo & Video（主）+ Entertainment（副），2026-12-18 已定 | 填后台 | 12-18 |
 | 点点词热度 | christmas card maker 等词热度未验证；关键词字段已填 100/100 | ASO 同事查点点数据（热度/ASA 广告主/前十评分中位数/精确同名数） | 12-18；只按验证数据调整关键词 |
 | AI 接口（中转图生图） | 提示词包已备（`docs/ai-prompts.md`）；中转模型/单价/延迟未确认，接口未接，客户端端点为空时 AI 入口隐藏、本地滤镜兜底 | 猫哥确认并加接口 | 12-18 前确认；若赶不上，提交版须去掉 AI 宣称或确保入口隐藏且文案一致 |
@@ -17,7 +17,7 @@
 | App 隐私标签 | 建议答案已备（本文 §2.3，两种情形）；待按最终 AI 数据流定稿 | Muse/ASO 填后台时定 | 12-18 提交前 |
 | 年龄分级 | 建议答案已备（本文 §2.2），预计 4+ | 填后台时按问卷填 | 12-18 提交前 |
 | 审核备注 | 英文草稿已备（本文 §2.1） | 填后台时粘贴，提交前与真机流程核对 | 12-18 |
-| 联系人信息（审核联系人姓名/电话/邮箱） | 占位，待用户填（本文 §2.6），不编造 | 用户 | 12-18 提交前 |
+| 联系人信息（审核联系人姓名/电话/邮箱） | 已提供（2026-12-18），电话为个人隐私只存本地待办、不入公开仓库，填后台时直接用 | Muse 填后台 | 12-18 提交前 |
 | 版权行 | 草稿已备（本文 §2.5） | 填后台时粘贴 | 12-18 |
 | 出口合规/加密声明 | 建议答案已备（本文 §2.7）：仅用系统 HTTPS、无自研加密，通常选「不使用非豁免加密」；打包时 Info.plist 声明与后台回答须一致 | 猫哥打包确认 + 填后台 | 12-18 打包时定 |
 | 内容权利 | 建议答案已备（本文 §2.7）：模板/文案为自有或生成内容，不含第三方版权内容 | 填后台时确认 | 12-18 |
@@ -32,7 +32,7 @@
 ```text
 Hello, and thank you for reviewing MerryCard.
 
-MerryCard turns a user's own photo into a Christmas / New Year greeting card using 24 templates, frames, stickers, optional AI Christmas photo styling and generated greeting text. No account or login is required; all features can be tested immediately.
+MerryCard turns a user's own photo into a Christmas / New Year greeting card using 24 templates, frames, stickers, Pro AI Christmas photo styling and generated greeting text. No account or login is required; all features can be tested immediately.
 
 Free flow and paywall:
 - 4 templates are free. Free users can export their first 3 cards (720px, with a small watermark). The free count is only deducted after a successful save/share.
@@ -45,7 +45,7 @@ How to test:
 3. Sandbox purchase: buy Weekly or Lifetime on the paywall, then confirm all 24 templates unlock, the watermark is gone and HD export works. Use Restore Purchases to verify restoration.
 
 AI styling and fallback:
-- In the editor, the user may tap an AI Christmas style (Santa Hat, Snow Scene, Fireplace, By the Tree). Only then is the selected photo uploaded to our server for processing and the styled image returned; faces and identity are preserved by design. Photos are not retained and not used for training, advertising or tracking.
+- AI Christmas styling is Pro-only: free users tapping an AI style see the paywall and no photo is uploaded. For Pro users, in the editor tap an AI style (Santa Hat, Snow Scene, Fireplace, By the Tree); only then is the selected photo uploaded to our server for processing and the styled image returned; faces and identity are preserved by design. Photos are not retained and not used for training, advertising or tracking.
 - If the network or AI service is unavailable, the app falls back to local filters, frames and stickers; card creation and export work fully on device. Greeting generation produces editable text the user can change or delete before exporting (a built-in greeting library works offline).
 
 Privacy: no account, no ads, no tracking. Template editing and export happen on device; a photo leaves the device only when the user explicitly uses AI styling. Privacy policy: https://ykp.yuchetech.com/merrycard/privacy.html
@@ -54,7 +54,7 @@ Terms: https://ykp.yuchetech.com/merrycard/terms.html
 Time sensitivity: this is a Christmas greeting card app. We are submitting ahead of December 25 so users can send cards before Christmas Day, and we would be grateful for review in time for the holiday. Thank you.
 ```
 
-注：若提交版 AI 接口未接通，删除/改写 AI 段落并同步改描述与截图文案，不得宣称未上线功能；若 AI 仅 Pro 可用，在备注里写明。
+注：AI 只给 Pro（2026-12-18 定，备注已写明）。若提交版 AI 接口未接通，删除/改写 AI 段落并同步改副标题、描述与截图文案，不得宣称未上线功能。
 
 ### 2.2 年龄分级问卷建议答案
 
@@ -96,11 +96,9 @@ Time sensitivity: this is a Christmas greeting card app. We are submitting ahead
 
 （主体名称如与开发者账号主体不一致，提交前改成账号主体名。）
 
-### 2.6 审核联系人（占位，待用户填）
+### 2.6 审核联系人（已提供，2026-12-18）
 
-- First name / Last name：待填
-- Phone number：待填（带国家区号，审核期间能接通）
-- Email：待填（支持邮箱草稿为 andytx2192@gmail.com，是否用作审核联系邮箱由用户确认）
+- 姓名、电话、邮箱已由用户提供，存本地待办（电话为个人隐私，不入公开仓库），填后台时直接填入。
 
 ### 2.7 合规声明建议
 
