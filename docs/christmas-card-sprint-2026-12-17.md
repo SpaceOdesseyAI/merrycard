@@ -14,7 +14,7 @@ MerryCard AI / NoelCard / JingleCard / MerryLens / SantaCard AI / HollyCard 均�
 ## 3 元数据包（索引原则）
 主词 christmas card maker 精确同名6/前十中位17.5；christmas photo editor 同名5（2026-12-17实查）。点点热度未验证，不claim流量，季节词默认高热待ASO确认。
 - Name(≤30): MerryCard: Christmas Cards
-- Subtitle(≤30): Card Maker & Photo Editor
+- Subtitle(≤30): AI Card Maker & Photo Editor
 - Keywords(100/100): christmas,card,maker,photo,editor,santa,holiday,greeting,xmas,new,year,wishes,frame,sticker,ai,fun
 - 推广文案/描述/截图文案：自然分布 christmas card maker/photo editor/santa/holiday greeting/new year wishes，结构化分段+功能优势。
 

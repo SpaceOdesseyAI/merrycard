@@ -3,7 +3,7 @@
 ## 产品定义
 
 MerryCard: Christmas Cards — AI 圣诞贺卡 + 照片编辑 iOS 应用，赌圣诞节点的一次性季节产品，
-新年模板续命一周。副标题 Card Maker & Photo Editor。
+新年模板续命一周。副标题 AI Card Maker & Photo Editor。
 
 核心流程：**用户上传一张家人照片 → 套圣诞模板 → 加祝福语/署名 → 生成贺卡导出分享。**
 
@@ -50,7 +50,7 @@ MerryCard: Christmas Cards — AI 圣诞贺卡 + 照片编辑 iOS 应用，赌�
 
 - 12-17 晚：代码骨架、24 模板、祝福语库、元数据包、Stitch 原型、ASC 记录创建
 - 12-18：猫哥打包 + sandbox + 真机截图；ASO 查词/类目/元数据；三页部署；AI 中转接口
-- 12-19 上午：提交审核（苹果圣诞慢窗口约 12-18/19 起），必要时 expedited review
+- 12-18：提交审核（苹果圣诞慢窗口约 12-18/19 起），必要时 expedited review
 - 12-25 前上线；圣诞后新年模板续一周
 
 ## 验收标准
