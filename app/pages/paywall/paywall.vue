@@ -67,12 +67,14 @@ export default {
         { label: 'No watermark', free: false },
         { label: 'HD export (1080 × 1350)', free: false },
         { label: 'Unlimited cards', free: false },
+        { label: 'AI Christmas styling', free: false },
         { label: 'Greeting ideas', free: true }
       ]
     }
   },
   computed: {
     headline() {
+      if (this.from === 'ai-style') return 'AI styling is a Pro feature.'
       if (this.from === 'after-free' || this.from === 'free-limit') return 'Your cards deserve the full set.'
       if (this.from && this.from !== 'home' && this.from !== 'settings') return `Unlock ${this.from} and every template.`
       return 'Make this Christmas unforgettable.'

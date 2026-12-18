@@ -45,10 +45,10 @@ CREATE YOUR CHRISTMAS CARD
 • New Year: Happy New Year gold, fireworks, countdown and winter wishes — keep sending holiday greetings after Christmas Day
 
 AI CHRISTMAS PHOTO EDITOR
-Give your photo a holiday makeover with AI Christmas styling — Santa hats, snowy scenes and cozy Christmas looks — then finish it as a greeting card. Prefer to keep it simple? Local filters, frames and stickers work right on your device.
+MerryCard Pro members can give their photo a holiday makeover with AI Christmas styling — Santa hats, snowy scenes and cozy Christmas looks — then finish it as a greeting card. Prefer to keep it simple? Local filters, frames and stickers work right on your device.
 
 HOLIDAY GREETINGS, WRITTEN FOR YOU
-Stuck on what to write? Generate a warm Christmas greeting or New Year wishes in one tap, then edit every word to make it personal — for family, friends, couples, kids and even your pet.
+Stuck on what to write? Pick from built-in greeting ideas free, or generate a warm Christmas greeting with Pro or New Year wishes in one tap, then edit every word to make it personal — for family, friends, couples, kids and even your pet.
 
 FREE TO START
 • 4 free templates included
@@ -104,8 +104,8 @@ Brand display names only — IAP display names do not participate in search inde
 
 | Product | Type | Price (US) | Trial | Display Name | Description |
 |---|---|---|---|---|---|
-| Weekly | Auto-renewable subscription | $9.99 / week | None | `MerryCard Pro Weekly` | `Unlock all 24 templates, no watermark, HD export.` |
-| Lifetime | Non-consumable | $19.99 one-time | — | `MerryCard Pro Lifetime` | `All 24 templates forever, no watermark, HD.` |
+| Weekly | Auto-renewable subscription | $9.99 / week | None | `MerryCard Pro Weekly` | `Unlock all 24 templates, AI styling, no watermark, HD.` |
+| Lifetime | Non-consumable | $19.99 one-time | — | `MerryCard Pro Lifetime` | `All 24 templates + AI forever, no watermark, HD.` |
 
 - Product IDs `merrycard.pro.weekly` / `merrycard.pro.lifetime`, Family Sharing off — confirmed and created in App Store Connect 2026-12-17 (App Apple ID 6848577748, both IAPs Ready to Submit).
 - Subscription group: one group containing the weekly plan (lifetime stays outside the group).
@@ -121,8 +121,8 @@ MerryCard turns a user's photo into a Christmas / New Year greeting card using 2
 How to test:
 1. On the home screen, pick any of the 4 free templates (Classic Red, Evergreen, Snow Night, Santa Fun), choose a photo from the photo library or camera, edit the greeting text, and export/share the card.
 2. Free use includes 3 exported cards with a small watermark. After the 3rd free card, the paywall appears. Tapping any template with a lock badge also opens the paywall.
-3. MerryCard Pro Weekly (US$9.99/week, auto-renewing, no free trial) and MerryCard Pro Lifetime (US$19.99 one-time) unlock all 24 templates, remove the watermark and enable HD export. "Restore Purchases" is available on the paywall and in Settings.
-4. AI Christmas styling: in the editor, tap an AI style. Only then is the selected photo uploaded for processing and the styled result returned. If the network or AI service is unavailable, the app falls back to local filters, frames and stickers, and card creation/export still works fully on device.
+3. MerryCard Pro Weekly (US$9.99/week, auto-renewing, no free trial) and MerryCard Pro Lifetime (US$19.99 one-time) unlock all 24 templates, AI Christmas styling/greeting generation, remove the watermark and enable HD export. "Restore Purchases" is available on the paywall and in Settings.
+4. AI Christmas styling is Pro-only: free users tapping an AI style see the paywall and no photo is uploaded. For Pro users, in the editor tap an AI style; only then is the selected photo uploaded for processing and the styled result returned. If the network or AI service is unavailable, the app falls back to local filters, frames and stickers, and card creation/export still works fully on device.
 5. Greeting generation produces editable text on the card; the user can change or delete every word before exporting.
 
 Privacy: no account, no ads, no tracking. Photos are only uploaded when the user explicitly uses AI styling; template editing and export happen on device. Details: https://ykp.yuchetech.com/merrycard/privacy.html
