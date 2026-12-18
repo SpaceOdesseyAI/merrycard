@@ -3,7 +3,7 @@
     <view class="canvas-wrap" :style="{ height: wrapH + 'px' }">
       <image v-if="preview" :src="preview" class="preview" mode="aspectFill"></image>
     </view>
-    <canvas canvas-id="cardCanvas" class="card-canvas"></canvas>
+    <canvas v-if="canvasOn" canvas-id="cardCanvas" class="card-canvas"></canvas>
     <text class="free-note" v-if="!pro">{{ freeLeft }} free cards left · exports include a watermark</text>
     <text class="free-note pro" v-else>✨ Pro · HD export, no watermark</text>
 
@@ -90,6 +90,7 @@ export default {
       freeLeft: 3,
       busy: false,
       preview: '',
+      canvasOn: false,
       redrawTimer: null,
       scale: displayW / EXPORT_WIDTH,
       wrapH: Math.round(displayW * 1.25)
@@ -114,24 +115,28 @@ export default {
   },
   methods: {
     redraw() {
-      const ctx = uni.createCanvasContext('cardCanvas', this)
-      drawCard(ctx, {
-        template: this.template,
-        photoPath: this.photoPath,
-        imgW: this.imgW,
-        imgH: this.imgH,
-        styleId: this.styleId,
-        headline: this.headline,
-        greeting: this.greeting,
-        signature: this.signature,
-        stickers: this.stickers,
-        watermark: !this.pro
-      })
-      ctx.draw(false, () => {
-        uni.canvasToTempFilePath({
-          canvasId: 'cardCanvas', destWidth: 540, destHeight: 675,
-          success: (r) => { this.preview = r.tempFilePath }
-        }, this)
+      this.canvasOn = true
+      this.$nextTick(() => {
+        const ctx = uni.createCanvasContext('cardCanvas', this)
+        drawCard(ctx, {
+          template: this.template,
+          photoPath: this.photoPath,
+          imgW: this.imgW,
+          imgH: this.imgH,
+          styleId: this.styleId,
+          headline: this.headline,
+          greeting: this.greeting,
+          signature: this.signature,
+          stickers: this.stickers,
+          watermark: !this.pro
+        })
+        ctx.draw(false, () => {
+          uni.canvasToTempFilePath({
+            canvasId: 'cardCanvas', destWidth: 540, destHeight: 675,
+            success: (r) => { this.preview = r.tempFilePath },
+            complete: () => { this.canvasOn = false }
+          }, this)
+        })
       })
     },
     redrawSoon() {
@@ -244,8 +249,14 @@ export default {
       this.busy = true
       try {
         this.redraw()
-        await new Promise(r => setTimeout(r, 350)) // let canvas paint before capture
+        await new Promise(r => setTimeout(r, 600)) // preview renders, canvas unmounts
+        this.canvasOn = true
+        await new Promise(r => this.$nextTick(r))
+        const ctx2 = uni.createCanvasContext('cardCanvas', this)
+        drawCard(ctx2, { template: this.template, photoPath: this.photoPath, imgW: this.imgW, imgH: this.imgH, styleId: this.styleId, headline: this.headline, greeting: this.greeting, signature: this.signature, stickers: this.stickers, watermark: !this.pro })
+        await new Promise(r => ctx2.draw(false, r))
         const filePath = await exportCard('cardCanvas', this.pro ? EXPORT_WIDTH : FREE_EXPORT_WIDTH)
+        this.canvasOn = false
         if (action === 'save') {
           await new Promise((resolve, reject) =>
             uni.saveImageToPhotosAlbum({ filePath, success: resolve, fail: reject }))
