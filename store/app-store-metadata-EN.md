@@ -11,8 +11,8 @@ Status: prepared 2026-12-17, compressed schedule: package, test, backend and sub
 | Keywords | `santa,holiday,greeting,xmas,new,year,wishes,frame,sticker,ai,template,family,ecard,merry,snow,design` | **100 / 100** |
 | Promotional Text | see §2 | 162 / 170 |
 | Description | see §3 | 2881 / 4000 |
-| Primary Category | Photo & Video (suggested, to confirm) | — |
-| Secondary Category | Entertainment (suggested, to confirm) | — |
+| Primary Category | Photo & Video (confirmed 2026-12-18) | — |
+| Secondary Category | Entertainment (confirmed 2026-12-18) | — |
 | Support URL | `https://ykp.yuchetech.com/merrycard/support.html` (to deploy) | — |
 | Marketing URL | (optional, leave blank for v1.0) | — |
 | Privacy Policy URL | `https://ykp.yuchetech.com/merrycard/privacy.html` (to deploy) | — |
@@ -143,7 +143,7 @@ Before submitting, confirm against the actual build: free-template names, paywal
 
 - [x] Name reserved in App Store Connect 2026-12-17 (App Apple ID 6848577748)
 - [x] Bundle ID com.yuchetech.merrycard + IAPs merrycard.pro.weekly/lifetime created 2026-12-17, Family Sharing off, Ready to Submit
-- [ ] Category pair (Photo & Video + Entertainment suggested)
+- [x] Category pair (Photo & Video + Entertainment, confirmed 2026-12-18)
 - [ ] Diandian heat check by ASO (christmas card maker, christmas photo editor, santa, holiday greeting, new year wishes, xmas) — adjust keyword field only on verified data
 - [ ] Terms/Privacy/Support pages deployed at ykp.yuchetech.com/merrycard/ and URLs open correctly
 - [ ] AI backend choice + retention, to finalize privacy label and privacy page wording

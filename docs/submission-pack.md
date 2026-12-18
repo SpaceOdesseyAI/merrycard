@@ -10,7 +10,7 @@
 | 真机截图 1179×2556（6 张，保留状态栏） | 未截；截图文案已备（元数据包 §5） | 猫哥真机截，Muse 核对文案匹配 | 12-18 真机测试时截 |
 | IAP 审核截图（付费墙上下两半含小字，周付/终身各一份） | 未传（两 IAP 均缺） | 猫哥截，填后台时上传 | 12-18 截，12-18 提交前传 |
 | Icon 定稿 | 程序生成占位版在 `app/static/`；Stitch 正式版生成中，待选定后导出 1024 及各尺寸替换 | 用户选，Muse 导出替换 | 12-17 晚选，12-18 打包前定稿 |
-| 类目确认 | 建议 Photo & Video（主）+ Entertainment（副），未确认 | ASO 同事确认 | 12-18 |
+| 类目 | Photo & Video（主）+ Entertainment（副），2026-12-18 已定 | 填后台 | 12-18 |
 | 点点词热度 | christmas card maker 等词热度未验证；关键词字段已填 100/100 | ASO 同事查点点数据（热度/ASA 广告主/前十评分中位数/精确同名数） | 12-18；只按验证数据调整关键词 |
 | AI 接口（中转图生图） | 提示词包已备（`docs/ai-prompts.md`）；中转模型/单价/延迟未确认，接口未接，客户端端点为空时 AI 入口隐藏、本地滤镜兜底 | 猫哥确认并加接口 | 12-18 前确认；若赶不上，提交版须去掉 AI 宣称或确保入口隐藏且文案一致 |
 | 三页部署（terms/privacy/support） | 源文件已备，未部署，链接未验证 | 猫哥部署到 `ykp.yuchetech.com/merrycard/` | 12-18，部署后逐个打开验证 |
@@ -82,7 +82,7 @@ Time sensitivity: this is a Christmas greeting card app. We are submitting ahead
 
 ### 2.4 类目与 URL
 
-- 主类目：Photo & Video；副类目：Entertainment（ASO 12-18 确认）。
+- 主类目：Photo & Video；副类目：Entertainment（2026-12-18 已定）。
 - Support URL：`https://ykp.yuchetech.com/merrycard/support.html`
 - Privacy Policy URL：`https://ykp.yuchetech.com/merrycard/privacy.html`
 - Marketing URL：v1.0 留空（可选）。

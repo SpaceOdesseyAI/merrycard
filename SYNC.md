@@ -14,7 +14,7 @@
 
 - 12-17 晚：代码骨架、24 模板、120 祝福语、元数据包、三页草稿、Stitch 原型 6 屏完成
 - 12-18：猫哥打包（先换真实 DCloud appid）+ sandbox 两档 + 真机截图 1179×2556；
-  ASO 点点查词 + 类目确认（建议 Photo & Video / Entertainment）+ 元数据填后台；
+  ASO 点点查词 + 类目已定 Photo & Video / Entertainment+ 元数据填后台；
   三页部署 ykp.yuchetech.com/merrycard/ 并验证可打开
 - 12-18：四线汇合提交审核，必要时申请 expedited review（节日时效）
 - 风险：苹果审核圣诞慢窗口约 12-18/19 起；被拒需当天修当天重提；新年模板续命一周
