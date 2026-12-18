@@ -206,7 +206,7 @@ export default {
     },
     onSignature() {
       setSignature(this.signature)
-      this.redraw()
+      this.redrawSoon()
     },
     async applyAiStyle(style) {
       if (!isPro()) {
