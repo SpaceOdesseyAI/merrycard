@@ -7,7 +7,7 @@ Status: prepared 2026-12-17, compressed schedule: package 2026-12-18, submit 202
 | Field | Value | Count / limit |
 |---|---|---|
 | App Name | `MerryCard: Christmas Cards` | 26 / 30 |
-| Subtitle | `Card Maker & Photo Editor` | 25 / 30 |
+| Subtitle | `AI Card Maker & Photo Editor` | 28 / 30 |
 | Keywords | `santa,holiday,greeting,xmas,new,year,wishes,frame,sticker,ai,template,family,ecard,merry,snow,design` | **100 / 100** |
 | Promotional Text | see §2 | 162 / 170 |
 | Description | see §3 | 2881 / 4000 |
