@@ -1,16 +1,22 @@
 <template>
   <view class="page">
     <view class="canvas-wrap" :style="{ height: wrapH + 'px' }">
-      <view class="canvas-scale" :style="{ transform: 'scale(' + scale + ')' }">
-        <canvas canvas-id="cardCanvas" class="card-canvas"></canvas>
-      </view>
+      <image v-if="preview" :src="preview" class="preview" mode="aspectFill"></image>
     </view>
+    <canvas canvas-id="cardCanvas" class="card-canvas"></canvas>
     <text class="free-note" v-if="!pro">{{ freeLeft }} free cards left · exports include a watermark</text>
     <text class="free-note pro" v-else>✨ Pro · HD export, no watermark</text>
 
     <view class="actions">
       <view class="btn-ghost act" @click="choosePhoto">📷 {{ photoPath ? 'Change Photo' : 'Add Photo' }}</view>
       <view class="btn-ghost act" @click="toggleStickers">{{ stickers ? '✨ Stickers On' : 'Stickers Off' }}</view>
+    </view>
+
+    <view v-if="aiEnabled">
+      <text class="label">AI Christmas style</text>
+      <scroll-view scroll-x class="rail">
+        <text v-for="s in aiStyles" :key="s.id" class="chip ai" @click="applyAiStyle(s)">{{ s.name }}</text>
+      </scroll-view>
     </view>
 
     <text class="label">Template</text>
@@ -28,15 +34,9 @@
       <text v-for="s in styles" :key="s.id" class="chip" :class="{ sel: styleId === s.id }" @click="setStyle(s.id)">{{ s.name }}</text>
     </scroll-view>
 
-    <view v-if="aiEnabled">
-      <text class="label">AI Christmas style</text>
-      <scroll-view scroll-x class="rail">
-        <text v-for="s in aiStyles" :key="s.id" class="chip ai" @click="applyAiStyle(s)">{{ s.name }}</text>
-      </scroll-view>
-    </view>
 
     <text class="label">Headline</text>
-    <input class="field" v-model="headline" maxlength="40" placeholder="Merry Christmas" @input="redraw" />
+    <input class="field" v-model="headline" maxlength="40" placeholder="Merry Christmas" @input="redrawSoon" />
 
     <view class="label-row">
       <text class="label inline">Greeting</text>
@@ -46,7 +46,7 @@
       <text v-for="tone in tones" :key="tone.id" class="chip" :class="{ sel: greetingTone === tone.id }"
         @click="setTone(tone.id)">{{ tone.name }}</text>
     </scroll-view>
-    <textarea class="field area" v-model="greeting" maxlength="220" placeholder="Write your greeting…" @input="redraw" />
+    <textarea class="field area" v-model="greeting" maxlength="220" placeholder="Write your greeting…" @input="redrawSoon" />
 
     <text class="label">From</text>
     <input class="field" v-model="signature" maxlength="30" placeholder="Your name" @input="onSignature" />
@@ -89,6 +89,8 @@ export default {
       pro: false,
       freeLeft: 3,
       busy: false,
+      preview: '',
+      redrawTimer: null,
       scale: displayW / EXPORT_WIDTH,
       wrapH: Math.round(displayW * 1.25)
     }
@@ -125,26 +127,62 @@ export default {
         stickers: this.stickers,
         watermark: !this.pro
       })
-      ctx.draw(false)
+      ctx.draw(false, () => {
+        uni.canvasToTempFilePath({
+          canvasId: 'cardCanvas', destWidth: 540, destHeight: 675,
+          success: (r) => { this.preview = r.tempFilePath }
+        }, this)
+      })
+    },
+    redrawSoon() {
+      clearTimeout(this.redrawTimer)
+      this.redrawTimer = setTimeout(() => this.redraw(), 350)
     },
     choosePhoto() {
+      uni.showActionSheet({
+        itemList: ['Photo Library', 'Camera'],
+        success: (r) => this.pickPhoto(r.tapIndex === 1 ? 'camera' : 'album')
+      })
+    },
+    pickPhoto(source) {
       uni.chooseImage({
         count: 1,
         sizeType: ['original'],
-        sourceType: ['album', 'camera'],
+        sourceType: [source],
         success: (res) => {
           const path = res.tempFilePaths[0]
           uni.getImageInfo({
             src: path,
             success: (info) => {
-              this.photoPath = path
-              this.imgW = info.width
-              this.imgH = info.height
-              this.redraw()
+              // Bake EXIF orientation so AI upload keeps direction.
+              if (info.orientation && info.orientation !== 'up') {
+                uni.compressImage({
+                  src: path, quality: 90,
+                  success: (c) => this.setPhoto(c.tempFilePath),
+                  fail: () => this.setPhoto(path)
+                })
+              } else this.setPhoto(path)
             },
             fail: () => uni.showToast({ title: 'Could not load that photo', icon: 'none' })
           })
+        },
+        fail: (e) => {
+          if (e && !/cancel/i.test(e.errMsg || '')) {
+            uni.showToast({ title: source === 'camera' ? 'Camera unavailable. Check permission in Settings.' : 'Could not open photos', icon: 'none' })
+          }
         }
+      })
+    },
+    setPhoto(path) {
+      uni.getImageInfo({
+        src: path,
+        success: (info) => {
+          this.photoPath = path
+          this.imgW = info.width
+          this.imgH = info.height
+          this.redraw()
+        },
+        fail: () => uni.showToast({ title: 'Could not load that photo', icon: 'none' })
       })
     },
     switchTemplate(t) {
@@ -256,8 +294,8 @@ export default {
 <style>
 .page { padding: 16px 16px 40px; }
 .canvas-wrap { width: 100%; overflow: hidden; border-radius: 18px; box-shadow: 0 6px 24px rgba(90,10,20,.18); background: #eee; }
-.canvas-scale { transform-origin: 0 0; width: 1080px; height: 1350px; }
-.card-canvas { width: 1080px; height: 1350px; }
+.preview { width: 100%; height: 100%; }
+.card-canvas { position: fixed; left: -2000px; top: 0; width: 1080px; height: 1350px; }
 .free-note { display: block; text-align: center; color: #8a7a7d; font-size: 13px; margin-top: 12px; }
 .free-note.pro { color: #b8860b; font-weight: 600; }
 .actions { display: flex; gap: 12px; margin-top: 16px; }
